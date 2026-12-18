@@ -1,14 +1,15 @@
 # 🌏 Darwin Stormwater Quality Monitoring & Environmental Insights Dashboard
 
-An end-to-end Power BI analytics project built using real-world historical environmental monitoring data published by the **City of Darwin**. This project explores stormwater quality monitoring across Darwin, Northern Territory, through interactive dashboards, data modelling, measurement analysis and monitoring coverage insights.
+An end-to-end Power BI analytics project built using real-world historical environmental monitoring data published by the **City of Darwin**. This project explores stormwater quality monitoring across Darwin, Northern Territory, through interactive dashboards, dimensional data modelling, DAX calculations, measurement analysis and monitoring coverage insights.
 
-The project demonstrates practical skills in data preparation, dimensional modelling, DAX calculations, environmental data analysis and professional business intelligence reporting.
+The project demonstrates practical skills in data preparation, data transformation, data modelling, analytical reporting and professional business intelligence development.
 
 ---
 
 ## 📌 Table of Contents
 
 - [Project Overview](#-project-overview)
+- [Project Objectives](#-project-objectives)
 - [Section 1 — Data Preparation & Transformation](#section-1--data-preparation--transformation)
 - [Section 2 — Creating the Data Model](#section-2--creating-the-data-model)
 - [Section 3 — Data Analysis & DAX](#section-3--data-analysis--dax)
@@ -18,15 +19,10 @@ The project demonstrates practical skills in data preparation, dimensional model
 - [Tools & Technologies](#-tools--technologies)
 - [Project Structure](#-project-structure)
 - [Data Source](#-data-source)
-- [Let's Connect & Collaborate](#-lets-connect--collaborate)
 
 ---
 
 ## 📊 Project Overview
-
-The objective of this project is to analyse historical stormwater quality monitoring records across Darwin, identify sampling patterns, compare water quality measurements and explore measurement completeness across monitoring locations.
-
-### Project at a Glance
 
 | Metric | Value |
 |---|---:|
@@ -35,114 +31,101 @@ The objective of this project is to analyse historical stormwater quality monito
 | Water Quality Parameters | 61 |
 | Monitoring Period | July 2010 – March 2026 |
 | Recorded Measurement Availability | 40.60% |
-| Missing Measurement Entries | Approximately 15K |
+| Missing Measurement Entries | Approximately 15,000 |
 | Sites Flagged for Coverage Review | 2 |
 
-The project follows four major phases of a practical data analytics workflow:
+This project analyses historical stormwater monitoring records to explore sampling patterns, water quality measurements, site-level differences and data completeness across Darwin.
 
-1. Data preparation and transformation.
-2. Data modelling and relationships.
-3. Data analysis and DAX calculations.
-4. Interactive dashboard development and reporting.
+**Note:** The availability and missing-entry figures are based on the current Power BI calculations and depend on retaining missing measurement rows in the analytical model. Coverage review uses an illustrative threshold of fewer than 10 historical records, not an official monitoring standard.
+
+---
+
+## 🎯 Project Objectives
+
+- Analyse historical stormwater monitoring activity across Darwin.
+- Explore water quality parameter measurements and historical trends.
+- Compare monitoring activity across different locations.
+- Assess recorded measurement availability and missing data.
+- Identify monitoring locations that may warrant further coverage review.
+- Develop an interactive reporting solution to support environmental data analysis and investigation.
 
 ---
 
 ## Section 1 — Data Preparation & Transformation
 
-The first phase focused on preparing the historical water quality monitoring dataset for analysis using **Power Query Editor**.
+The first phase focused on preparing the raw environmental monitoring dataset using **Power Query Editor**.
 
-### Data Preparation Objectives
+### What was done:
 
-- Connected to the historical water quality monitoring dataset.
-- Reviewed source columns, data types and measurement fields.
-- Prepared site and parameter information for analytical reporting.
-- Structured date and monitoring information for historical analysis.
-- Considered missing measurement values and result qualifiers.
-- Prepared the dataset for Power BI data modelling and visualisation.
+- Connected Power BI to the publicly available water quality monitoring dataset.
+- Reviewed dataset structure, columns and data types.
+- Cleaned and transformed the source data.
+- Identified missing values and measurement availability.
+- Restructured water quality measurements for analytical reporting.
+- Prepared measurement attributes for site-level and parameter-level analysis.
+- Created analytical fields to support measurement classification.
+- Organised the data into structured tables for reporting.
 
-### Dataset Information
+### Data preparation considerations
 
-| Attribute | Description |
-|---|---|
-| Data Source | City of Darwin |
-| Dataset | Water Quality Monitoring Register |
-| Water Body | Stormwater |
-| Geographic Coverage | Darwin, Northern Territory |
-| Monitoring Records | 476 |
-| Monitoring Locations | 12 |
-| Water Quality Parameters | 61 |
-| Date Range | July 2010 – March 2026 |
+Environmental monitoring datasets can contain missing values, non-numeric results and qualified measurements.
+
+The project preserves the distinction between recorded results, missing measurements and valid numeric results to support more meaningful data quality analysis.
 
 ---
 
 ## Section 2 — Creating the Data Model
 
-A dimensional data model was developed in Power BI Model View to organise monitoring records and support efficient filtering and analysis.
+A structured dimensional data model was developed in Power BI Model View to support interactive reporting and analytical calculations.
 
-### Model Structure
+### Data Model Components
 
-The model contains the following tables:
-
-- **FactWaterQuality** – Central fact table containing water quality monitoring measurements and result information.
-- **DimSite** – Monitoring site information, including site codes and geographic coordinates.
-- **DimParameter** – Water quality parameter information.
-- **DimDate** – Date dimension supporting historical and year-based analysis.
-- **Stg_WaterQuality** – Staging table containing source water quality data.
-- **Measure** – Dedicated table for organising DAX measures.
-
-### Data Relationships
-
-The model uses one-to-many relationships between dimension tables and the central fact table.
-
-| Table | Purpose |
-|---|---|
-| DimSite | Monitoring site information |
-| DimParameter | Water quality parameter information |
-| DimDate | Historical date analysis |
-| FactWaterQuality | Monitoring measurement records |
-| Stg_WaterQuality | Source data staging |
-| Measure | DAX measure organisation |
+- **FactWaterQuality** — Central fact table containing monitoring and measurement records.
+- **DimSite** — Monitoring site information, including site identifiers and geographical attributes.
+- **DimParameter** — Water quality parameter descriptions and identifiers.
+- **DimDate** — Date attributes supporting historical and annual analysis.
+- **Stg_WaterQuality** — Staging table containing the source measurement data.
+- **Measure** — Dedicated table for organising DAX measures.
 
 ### Data Model Diagram
 
-![Power BI Data Model](Data_Model.png)
+![Data Model](Images/Data_Model.png)
 
-The dimensional structure supports analysis across monitoring locations, water quality parameters and historical sampling dates.
+> A dimensional model connecting water quality measurements with site, parameter and date dimensions.
 
 ---
 
 ## Section 3 — Data Analysis & DAX
 
-DAX (Data Analysis Expressions) was used to develop analytical measures for monitoring activity, measurement availability, site coverage and water quality analysis.
+DAX (Data Analysis Expressions) was used to develop analytical measures and calculated fields for monitoring performance, measurement availability and historical trends.
 
 ### Key Analytical Measures
 
-The report includes calculations for:
+The project includes measures for:
 
 - Total Monitoring Records
 - Total Monitoring Sites
-- Water Quality Parameters
 - Valid Measurement Count
 - Average Measurement
 - Latest Sample Date
+- Recorded Measurement Count
+- Total Measurement Rows
 - Recorded Measurement Availability %
 - Missing Measurement Count
 - Sites Requiring Coverage Review
 - Total Monitoring Records by Year
-- Measurement Availability by Site and Parameter
 
 ### DAX Concepts Applied
 
-- Aggregation and counting functions.
-- `CALCULATE` for filter context modification.
-- `DIVIDE` for percentage and ratio calculations.
-- `COUNTROWS` for record counting.
-- `DISTINCTCOUNT` for unique entity calculations.
-- Date-based analysis.
-- Site-level and parameter-level comparisons.
-- Conditional formatting and analytical categorisation.
-
-These calculations support interactive reporting and help users explore historical monitoring patterns and data completeness.
+- `CALCULATE` — Modify filter context for analytical calculations.
+- `COUNTROWS` — Count monitoring and measurement records.
+- `DISTINCTCOUNT` — Calculate unique monitoring locations and parameters.
+- `DIVIDE` — Perform safe percentage calculations.
+- `FILTER` — Apply conditions to analytical calculations.
+- `VALUES` — Evaluate distinct sites and parameters.
+- `SUMX` — Perform row-level calculations.
+- Time-based analysis using date dimensions.
+- Conditional logic for measurement classification.
 
 ---
 
@@ -150,107 +133,89 @@ These calculations support interactive reporting and help users explore historic
 
 The final phase focused on developing a professional, interactive, three-page Power BI dashboard.
 
-### What Was Developed
+### What was done:
 
-- Designed three dedicated analytical report pages.
-- Created KPI cards to highlight key monitoring indicators.
-- Developed historical sampling trend visualisations.
+- Designed three interactive report pages.
+- Developed KPI cards for monitoring performance and data availability.
+- Created historical monitoring trend visualisations.
 - Built site-level monitoring comparisons.
-- Integrated geographic monitoring site visualisation.
-- Created parameter availability comparisons.
-- Developed a measurement completeness matrix.
-- Applied conditional formatting to highlight data availability.
-- Built scatter and combo charts for monitoring investigation.
-- Added interactive slicers for parameter, site and year selection.
-- Applied consistent Northern Territory-inspired branding and formatting.
+- Developed water quality parameter analysis.
+- Created a monitoring location map.
+- Used a matrix heatmap to analyse measurement completeness.
+- Applied conditional formatting to highlight differences in data availability.
+- Developed site monitoring activity rankings.
+- Created a scatter chart to compare sampling volume and measurement availability.
+- Added slicers for parameter, monitoring site and year.
+- Configured interactive filtering between report visuals.
+- Applied consistent Northern Territory-inspired branding and professional formatting.
 
 ---
 
-## 📈 Dashboard Pages
+## 📊 Dashboard Pages
 
-### 1. Environmental Monitoring Overview
+### 1. 🌏 Environmental Monitoring Overview
 
-Provides an executive-level overview of historical stormwater monitoring activity across Darwin.
+Provides an executive-level overview of Darwin's historical stormwater monitoring activity.
 
 **Key components:**
-
 - Total monitoring records.
-- Total monitoring locations.
-- Number of water quality parameters.
+- Total monitoring sites.
+- Water quality parameters.
 - Historical monitoring period.
 - Annual monitoring records trend.
 - Monitoring records by site.
 - Geographic distribution of monitoring locations.
 - Monitoring site coverage.
-- Parameter availability.
+- Parameter availability by site.
 
-![Environmental Monitoring Overview](Dashboard_Overview.png)
+![Dashboard Overview](Images/Dashboard_Overview.png)
 
----
+### 2. 💧 Water Quality & Site Analysis
 
-### 2. Water Quality & Site Analysis
-
-Focuses on historical water quality measurements, site-level comparisons and parameter trends.
+Explores historical water quality measurements and differences across monitoring locations.
 
 **Key components:**
-
 - Valid measurement count.
 - Average measurement.
 - Latest sample date.
-- Monitoring site coverage distribution.
+- Monitoring site coverage.
 - Water quality comparison by site.
 - Parameter trends over time.
-- Water quality measurement summary table.
+- Water quality measurement summary.
 - Interactive parameter, site and year filters.
 
-![Water Quality & Site Analysis](Water_Quality_Analysis.png)
+![Water Quality Analysis](Images/Water_Quality_Analysis.png)
 
----
+### 3. 🔍 Monitoring Coverage & Investigation
 
-### 3. Monitoring Coverage & Investigation
-
-Focuses on measurement completeness, historical sampling activity and monitoring coverage review.
+Focuses on sampling completeness, monitoring activity and data quality insights.
 
 **Key components:**
-
 - Recorded measurement availability.
 - Missing measurement count.
 - Sites requiring coverage review.
-- Annual monitoring activity ranking.
-- Parameter data completeness by site.
+- Monitoring activity ranking by site.
+- Parameter data completeness heatmap.
 - Site monitoring review prioritisation.
 - Monitoring activity and data availability comparison.
 - Interactive parameter, site and year filters.
 
-![Monitoring Coverage & Investigation](Monitoring_Coverage.png)
+![Monitoring Coverage](Images/Monitoring_Coverage.png)
 
 ---
 
-## 🔍 Key Insights
+## 🔎 Key Insights
 
-The dashboard supports several important areas of environmental monitoring analysis.
+The analysis highlights several findings from the historical monitoring dataset:
 
-### 1. Historical Monitoring Activity
+1. **Historical Monitoring Activity:** The highest annual monitoring record count occurred in 2020, with 57 records.
+2. **Monitoring Site Coverage:** Historical sampling activity varies across the 12 monitoring locations.
+3. **Coverage Review:** Rapid Creek Outfall and Sandy Creek have fewer than 10 historical records and are flagged for further review using an illustrative threshold.
+4. **Measurement Availability:** Recorded measurement availability varies across different water quality parameters and monitoring locations.
+5. **Data Completeness:** The analysis identifies missing measurement entries and provides a structured view of data completeness.
+6. **Historical Trends:** Interactive reporting allows users to explore monitoring patterns across years, sites and parameters.
 
-Explores changes in annual monitoring records between 2010 and 2026, helping identify variations in historical sampling activity.
-
-### 2. Monitoring Site Distribution
-
-Compares historical sampling records across 12 Darwin stormwater monitoring locations.
-
-### 3. Water Quality Measurement Analysis
-
-Enables comparisons of recorded water quality measurements across monitoring sites and parameters.
-
-### 4. Measurement Data Completeness
-
-Highlights differences in recorded measurement availability across monitoring locations and water quality parameters.
-
-### 5. Monitoring Coverage Review
-
-Identifies two locations with fewer than 10 historical records using an illustrative analytical threshold, highlighting locations for further monitoring coverage review.
-
-**Important:** These findings describe the available historical dataset. The dashboard does not independently establish regulatory compliance, water safety or environmental risk.
+These findings describe the available historical dataset and should not be interpreted as regulatory compliance assessments, water safety determinations or evidence of pollution sources.
 
 ---
 
@@ -259,11 +224,12 @@ Identifies two locations with fewer than 10 historical records using an illustra
 | Tool / Technology | Purpose |
 |---|---|
 | Power BI Desktop | Dashboard development and reporting |
-| Power Query | Data preparation and transformation |
-| DAX | Analytical calculations and KPI development |
+| Power Query | Data connection, transformation and cleaning |
+| DAX | Measures, KPIs and analytical calculations |
 | Data Modelling | Dimensional modelling and relationships |
-| Microsoft Bing Maps | Geographic monitoring site visualisation |
+| Microsoft Bing Maps | Geographic visualisation |
 | CSV Dataset | Historical environmental monitoring data |
+| GitHub | Project documentation and version control |
 
 ---
 
@@ -272,49 +238,47 @@ Identifies two locations with fewer than 10 historical records using an illustra
 ```text
 Darwin-Stormwater-Quality-Analytics/
 │
-├── Darwin_Stormwater_Dashboard.pbix
 ├── README.md
 │
-├── Dashboard_Overview.png
-├── Water_Quality_Analysis.png
-├── Monitoring_Coverage.png
-└── Data_Model.png
+├── Darwin_Stormwater_Dashboard.pbix
+│
+└── Images/
+    ├── Dashboard_Overview.png
+    ├── Data_Model.png
+    ├── Monitoring_Coverage.png
+    └── Water_Quality_Analysis.png
 ```
 
 ---
 
 ## 📚 Data Source
 
-This project uses publicly available historical environmental monitoring information published by the **City of Darwin**.
+**Dataset:** Water Quality Monitoring Register
 
-**Source:** City of Darwin – Data Insights Platform
+**Publisher:** City of Darwin
 
-https://smart.darwin.nt.gov.au/pages/data/
+**Source:** City of Darwin Data Insights Platform
 
-The dataset contains historical stormwater quality monitoring records covering July 2010 to March 2026.
+The project uses publicly available historical environmental monitoring records covering July 2010 to March 2026.
 
 ---
 
 ## 🙌 Let's Connect & Collaborate
 
-Thank you for taking the time to explore this project!
+This project reflects my interest in using data analytics and business intelligence to solve real-world problems and support evidence-based decision-making.
 
-This project demonstrates my interest in applying data analytics and business intelligence to real-world environmental monitoring challenges.
+I welcome feedback, suggestions and opportunities to collaborate on data analytics, Power BI and environmental data projects.
 
-I welcome feedback, suggestions and opportunities to collaborate on data analytics and Power BI projects.
-
-💬 **I'd love to hear from you:**
-
-- Interested in Power BI and data analytics?
-- Have suggestions for improving the dashboard?
-- Want to collaborate on an environmental data project?
-
-Feel free to connect with me.
-
-**LinkedIn:** https://www.linkedin.com/in/kushal-bhatt08/
+- Interested in the dashboard? Explore the project files.
+- Have suggestions for improvement? Feel free to share your feedback.
+- Want to collaborate? Let's connect!
 
 **Portfolio:** https://kushalbhatt08.github.io/kushal-portfolio/
 
+**LinkedIn:** https://www.linkedin.com/in/kushal-bhatt08/
+
 ---
 
-*Turning real-world environmental data into meaningful analytical insights.* 🌏
+### 🏷️ Tags
+
+`Power BI` `Data Analytics` `Business Intelligence` `Environmental Analytics` `Water Quality` `DAX` `Power Query` `Data Visualisation` `Darwin` `Northern Territory` `Australia`
